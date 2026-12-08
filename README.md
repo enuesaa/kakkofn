@@ -35,3 +35,5 @@ pnpm exec playwright show-report e2e/pw-report
 ## モチベーション
 - もともとこういうツールボックスを作りたいと思っていた
 - ちょっと困った時に解決できれば嬉しい
+
+
