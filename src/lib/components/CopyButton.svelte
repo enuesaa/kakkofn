@@ -1,20 +1,7 @@
 <script lang="ts">
 	export let text: string
 
-	import { createTooltip, melt } from '@melt-ui/svelte'
-	import { fade } from 'svelte/transition'
 	import { CopyIcon, CheckIcon } from '@lucide/svelte'
-
-	const {
-		elements: { trigger, content, arrow },
-		states: { open },
-	} = createTooltip({
-		positioning: {
-			placement: 'top',
-		},
-		openDelay: 0,
-		closeOnPointerDown: false,
-	})
 
 	let checked: boolean = false
 
@@ -25,17 +12,13 @@
 	}
 </script>
 
-<button type="button" class="absolute right-4 sm:right-8 top-8" use:melt={$trigger} on:click|preventDefault={copy}>
+<button type="button" class="group absolute right-4 sm:right-8 top-8" on:click|preventDefault={copy}>
 	{#if checked}
 		<CheckIcon />
 	{:else}
 		<CopyIcon />
 	{/if}
+	<span class="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 px-4 py-1 bg-grayer shadow-xl opacity-0 group-hover:opacity-100 transition-opacity text-sm whitespace-nowrap">
+		Copy
+	</span>
 </button>
-
-{#if $open}
-	<div use:melt={$content} transition:fade={{ duration: 100 }} class="z-10 bg-grayer shadow-xl">
-		<div use:melt={$arrow}></div>
-		<p class="px-4 py-1">Copy</p>
-	</div>
-{/if}
